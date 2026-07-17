@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Spotify - Your favourite music is here</title>
+
+  <style>
+    /* same CSS as your last message, unchanged */
+    body{
+      background-color: antiquewhite;
+    }
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    nav{
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    nav ul{
+      display: flex;
+      align-items: center;
+      list-style-type: none;
+      height: 65px;
+      background-color: black;
+      color: white;
+      padding: 0 20px;
+    }
+
+    nav ul li{
+      padding: 0 12px;
+    }
+
+    .brand img{
+      width: 44px;
+      padding: 0 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      font-weight: bolder;
+      font-size: 1.3rem;
+    }
+
+    .container{
+      min-height: 72vh;
+      background-color: black;
+      color: white;
+      font-family: 'Varela Round', sans-serif;
+      display: flex;
+      margin: 23px auto;
+      width: 80%;
+      border-radius: 12px;
+      padding: 34px;
+      background-image: url("bg.jpg");
+      background-position: 45%;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .songItemContainer{
+      margin-top: 40px;
+    }
+
+    .songItem{
+      height: 50px;
+      display: flex;
+      background-color: white;
+      color: black;
+      margin: 12px 0;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 34px;
+      padding-right: 20px;
+    }
+
+    .songItem img{
+      width: 43px;
+      margin: 0 23px;
+      border-radius: 34px;
+    }
+
+    .timestamp{
+      margin: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timestamp img{
+      width: 24px;
+      cursor: pointer;
+    }
+
+    .bottom{
+      position: sticky;
+      bottom: 0;
+      height: 130px;
+      background-color: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column; 
+    }
+
+    #myProgressBar{
+      width: 80vw; 
+      cursor: pointer;
+    }
+
+    .icons{
+      margin-top: 14px; 
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icons img{
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+    }
+
+    .songInfo{
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Varela Round', sans-serif;
+    }
+
+    .songInfo img{
+      opacity: 0;
+      transition: opacity 0.4s ease-in;
+    }
+
+    @media only screen and (max-width: 1100px) {
+      body {
+        background-color: red;
+      }
+      .container{
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li class="brand"><img src="logo.png" alt="Spotify"> Spotify</li>
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="songList">
+      <h1>Best of NCS - No Copyright Sounds</h1>
+      <div class="songItemContainer">
+        <div class="songItem">
+          <img src="covers/1.jpg" alt="">
+          <span class="songName">Song 1</span>
+          <span class="songlistplay">
+            <span class="timestamp">05:34
+              <img src="play_button.svg" class="songPlayBtn" data-index="0" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/2.jpg" alt="">
+          <span class="songName">Song 2</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="1" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/3.jpg" alt="">
+          <span class="songName">Song 3</span>
+          <span class="songlistplay">
+            <span class="timestamp">03:50
+              <img src="play_button.svg" class="songPlayBtn" data-index="2" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/4.jpg" alt="">
+          <span class="songName">Song 4</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="3" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/5.jpg" alt="">
+          <span class="songName">Song 5</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="4" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/6.jpg" alt="">
+          <span class="songName">Song 6</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="5" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/7.jpg" alt="">
+          <span class="songName">Song 7</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="6" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/8.jpg" alt="">
+          <span class="songName">Song 8</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="7" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/9.jpg" alt="">
+          <span class="songName">Song 9</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="8" alt="Play">
+            </span>
+          </span>
+        </div>
+        <div class="songItem">
+          <img src="covers/10.jpg" alt="">
+          <span class="songName">Song 10</span>
+          <span class="songlistplay">
+            <span class="timestamp">04:10
+              <img src="play_button.svg" class="songPlayBtn" data-index="9" alt="Play">
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="songBanner"></div>
+  </div>
+
+  <div class="bottom">
+    <input type="range" name="range" id="myProgressBar" min="0" value="0" max="100">
+    <div class="icons">
+      <img src="backward-icon.png" style = "background-color: rgb(251, 251, 251)" id="previous" alt="Previous">
+      <img src="play_button.svg" style = "background-color: rgb(251, 251, 251)" id="masterPlay" alt="Play/Pause">
+      <img src="forward-icon.png" style = "background-color: rgb(251, 251, 251)" id="next" alt="Next">
+
+    </div>
+    <div class="songInfo">
+      <img src="playing.gif" width="42" alt="" id="gif">
+      <span id="masterSongName">Song 1</span>
+    </div>
+  </div>
+
+  <script src="Song_Player.js"></script>
+</body>
+</html>
